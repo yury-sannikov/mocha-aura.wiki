@@ -9,13 +9,13 @@ describe('buildInvitationInputField', function() {
   it('should build radio input', function() {
 
     // Check created component has been placed into proper div
-  expect(acceptInvitationDiv.get('v.body')[0]).to.equal(createdComponent);
+    expect(acceptInvitationDiv.get('v.body')[0]).to.equal(createdComponent);
 
     // showLoadedData should not be called right after component creation
-  expect(global.FontevaHelper.showLoadedData).not.to.have.been.called;
+    expect(global.FontevaHelper.showLoadedData).not.to.have.been.called;
 
     // showLoadedData should be called after 500ms timeout
-  clock.tick(501);
+    clock.tick(501);
     expect(global.FontevaHelper.showLoadedData).to.have.been.calledWith(component);
   });
 });
