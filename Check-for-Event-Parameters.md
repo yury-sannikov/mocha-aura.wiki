@@ -2,6 +2,7 @@ In order to check event parameters and the fact that event has been fired you ca
 ```
 //Get event from aura object (you have to add it while calling auraFactory)
 const showEvent = $A.get('e.Framework:ShowComponentEvent');
+
 //Check event parameters (yes, you can use component.get('v.var') as usual in your tests)
 expect(showEvent.getParams()).to.eql({
     componentName: 'c:EventRegistrationTicketSelection',
@@ -18,6 +19,7 @@ expect(showEvent.getParams()).to.eql({
         showRegisterButton: false
  }
 })
+
 //Check that event has been fired
 expect(showEvent.fire).to.have.been.called;
 ```
